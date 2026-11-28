@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #263445;
+            padding: 40px 8%;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin: 25px 0 15px;
+            font-size: 20px;
+        }
+
+        form {
+            max-width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .vinculo {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .botao {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-left: 12px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 th:text="${cliente.id == null ? 'Cadastrar cliente' : 'Editar cliente'}">
+        Cadastrar cliente
+    </h1>
+
+    <form th:object="${cliente}"
+          th:action="${cliente.id == null ? '/clientes/salvar' : '/clientes/atualizar/' + cliente.id}"
+          method="post">
+
+        <label>Nome completo</label>
+        <input type="text" th:field="*{nome}" required>
+
+        <label>CPF</label>
+        <input type="text" th:field="*{cpf}" required>
+
+        <label>RG</label>
+        <input type="text" th:field="*{rg}" required>
+
+        <label>Endereço</label>
+        <input type="text" th:field="*{endereco}" required>
+
+        <label>Profissão</label>
+        <input type="text" th:field="*{profissao}" required>
+
+        <h2>Vínculos empregatícios</h2>
+
+        <p>Preencha até 3 vínculos, se possuir.</p>
+
+        <div class="vinculo">
+            <h3>Vínculo 1</h3>
+            <label>Empresa ou empregador</label>
+            <input type="text" name="vinculosEmpregaticios[0].entidadeEmpregadora">
+
+            <label>Rendimento mensal</label>
+            <input type="number" name="vinculosEmpregaticios[0].rendimento"
+                   min="0" step="0.01">
+        </div>
+
+        <div class="vinculo">
+            <h3>Vínculo 2</h3>
+            <label>Empresa ou empregador</label>
+            <input type="text" name="vinculosEmpregaticios[1].entidadeEmpregadora">
+
+            <label>Rendimento mensal</label>
+            <input type="number" name="vinculosEmpregaticios[1].rendimento"
+                   min="0" step="0.01">
+        </div>
+
+        <div class="vinculo">
+            <h3>Vínculo 3</h3>
+            <label>Empresa ou empregador</label>
+            <input type="text" name="vinculosEmpregaticios[2].entidadeEmpregadora">
+
+            <label>Rendimento mensal</label>
+            <input type="number" name="vinculosEmpregaticios[2].rendimento"
+                   min="0" step="0.01">
+        </div>
+
+        <button type="submit" class="botao">Salvar cliente</button>
+        <a href="/clientes" class="voltar">Cancelar</a>
+
+    </form>
+
+</body>
+</html>
