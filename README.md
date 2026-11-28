@@ -123,17 +123,45 @@ O fluxo principal ocorre quando o usuário acessa uma página, realiza uma opera
 
 ### Diagramas UML
 
-Os diagramas desenvolvidos durante as sprints estão organizados na pasta `docs/uml`.
+Os diagramas foram desenvolvidos e organizados ao longo das três sprints, acompanhando a evolução do sistema.
 
-**Sprint 1:**
-- [Diagrama de Casos de Uso](docs/uml/sprint-1/diagrama-casos-de-uso-sprint-1.png)
-- [Diagrama de Classes](docs/uml/sprint-1/diagrama-de-classes-sprint-1.png)
-- [Diagrama de Pacotes](docs/uml/sprint-1/diagrama-pacotes-sprint-1.png)
+**Sprint 1 – Modelagem inicial**
 
-**Sprint 2:**
-- [Diagrama de Componentes](docs/uml/sprint-2/diagrama-componentes-sprint-2.png)
+- Diagrama de Casos de Uso:
+  - [Visualizar PNG](docs/uml/sprint-1/diagrama-casos-de-uso-sprint-1.png)
+  - [Arquivo editável](docs/uml/sprint-1/diagrama-casos-de-uso-sprint-1.drawio)
+- Diagrama de Classes:
+  - [Visualizar PNG](docs/uml/sprint-1/diagrama-de-classes-sprint-1.png)
+  - [Arquivo editável](docs/uml/sprint-1/diagrama-de-classes-sprint-1.drawio)
+- Diagrama de Pacotes:
+  - [Visualizar PNG](docs/uml/sprint-1/diagrama-pacotes-sprint-1.png)
+  - [Arquivo editável](docs/uml/sprint-1/diagrama-pacotes-sprint-1.drawio)
 
-Os arquivos editáveis dos diagramas também estão disponíveis nas respectivas pastas.
+**Sprint 2 – Arquitetura e implementação**
+
+- Diagrama de Classes atualizado:
+  - [Visualizar PNG](docs/uml/sprint-2/diagrama-de-classes-sprint-2.png)
+  - [Arquivo editável](docs/uml/sprint-2/diagrama-de-classes-sprint-2.drawio)
+- Diagrama de Componentes:
+  - [Visualizar PNG](docs/uml/sprint-2/diagrama-componentes-sprint-2.png)
+  - [Arquivo editável](docs/uml/sprint-2/diagrama-componentes-sprint-2.drawio)
+
+**Sprint 3 – Versão final**
+
+- Diagrama de Casos de Uso:
+  - [Visualizar PNG](docs/uml/sprint-3/diagrama-casos-de-uso-sprint-3.png)
+  - [Arquivo editável](docs/uml/sprint-3/diagrama-casos-de-uso-sprint-3.drawio)
+- Diagrama de Classes:
+  - [Visualizar PNG](docs/uml/sprint-3/diagrama-de-classes-sprint-3.png)
+  - [Arquivo editável](docs/uml/sprint-3/diagrama-de-classes-sprint-3.drawio)
+- Diagrama de Pacotes:
+  - [Visualizar PNG](docs/uml/sprint-3/diagrama-pacotes-sprint-3.png)
+  - [Arquivo editável](docs/uml/sprint-3/diagrama-pacotes-sprint-3.drawio)
+- Diagrama de Componentes:
+  - [Visualizar PNG](docs/uml/sprint-3/diagrama-componentes-sprint-3.png)
+  - [Arquivo editável](docs/uml/sprint-3/diagrama-componentes-sprint-3.drawio)
+
+Os arquivos editáveis e as imagens dos diagramas estão organizados na pasta `docs/uml`, separados por sprint.
 
 ---
 
