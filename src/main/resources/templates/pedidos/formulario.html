@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido de aluguel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+        }
+
+        .erro {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${pedido.id == null ? 'Criar pedido de aluguel' : 'Editar pedido'}">
+            Pedido de aluguel
+        </h1>
+
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <form th:action="${pedido.id == null ? '/pedidos/salvar' : '/pedidos/atualizar/' + pedido.id}"
+              th:object="${pedido}"
+              method="post">
+
+            <label>ID do cliente</label>
+            <input type="text" th:field="*{clienteId}" required>
+
+            <label>ID do automóvel</label>
+            <input type="text" th:field="*{automovelId}" required>
+
+            <label>Data de início</label>
+            <input type="date" th:field="*{dataInicio}" required>
+
+            <label>Data de término</label>
+            <input type="date" th:field="*{dataFim}" required>
+
+            <button type="submit">Salvar pedido</button>
+        </form>
+
+        <a href="/pedidos">Voltar para a lista</a>
+    </div>
+</body>
+</html>

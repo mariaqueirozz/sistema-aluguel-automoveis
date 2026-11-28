@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Automóveis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        a, button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .novo {
+            background: #2563eb;
+            color: white;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f3f5;
+        }
+
+        .editar {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .excluir {
+            background: #dc2626;
+            color: white;
+        }
+
+        .mensagem {
+            color: green;
+        }
+
+        .erro {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Automóveis cadastrados</h1>
+
+        <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <a class="novo" href="/automoveis/novo">Cadastrar automóvel</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Ano</th>
+                    <th>Placa</th>
+                    <th>Identificador</th>
+                    <th>Tipo de proprietário</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="automovel : ${automoveis}">
+                    <td th:text="${automovel.marca}"></td>
+                    <td th:text="${automovel.modelo}"></td>
+                    <td th:text="${automovel.ano}"></td>
+                    <td th:text="${automovel.placa}"></td>
+                    <td th:text="${automovel.identificador}"></td>
+                    <td th:text="${automovel.tipoProprietario}"></td>
+                    <td>
+                        <a class="editar"
+                           th:href="@{/automoveis/editar/{id}(id=${automovel.id})}">
+                            Editar
+                        </a>
+
+                        <form th:action="@{/automoveis/excluir/{id}(id=${automovel.id})}"
+                              method="post"
+                              style="display:inline;">
+                            <button class="excluir" type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(automoveis)}">
+                    <td colspan="7">Nenhum automóvel cadastrado.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><a href="/">Voltar ao início</a></p>
+    </div>
+</body>
+</html>

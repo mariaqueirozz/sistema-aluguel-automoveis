@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos de aluguel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        a, button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .novo {
+            background: #2563eb;
+            color: white;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f3f5;
+        }
+
+        .editar {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .cancelar {
+            background: #dc2626;
+            color: white;
+        }
+
+        .mensagem {
+            color: green;
+            margin-bottom: 15px;
+        }
+
+        .erro {
+            color: red;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pedidos de aluguel</h1>
+
+        <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <a class="novo" href="/pedidos/novo">Criar pedido</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Automóvel</th>
+                    <th>Data de início</th>
+                    <th>Data de término</th>
+                    <th>Data de criação</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="pedido : ${pedidos}">
+                    <td th:text="${pedido.clienteId}"></td>
+                    <td th:text="${pedido.automovelId}"></td>
+                    <td th:text="${pedido.dataInicio}"></td>
+                    <td th:text="${pedido.dataFim}"></td>
+                    <td th:text="${pedido.dataCriacao}"></td>
+                    <td th:text="${pedido.status}"></td>
+                    <td>
+                        <a class="editar"
+                           th:if="${pedido.status != 'Cancelado' and pedido.status != 'Contrato em execução'}"
+                           th:href="@{/pedidos/editar/{id}(id=${pedido.id})}">
+                            Editar
+                        </a>
+
+                        <form th:if="${pedido.status != 'Cancelado' and pedido.status != 'Contrato em execução'}"
+                              th:action="@{/pedidos/cancelar/{id}(id=${pedido.id})}"
+                              method="post"
+                              style="display:inline;">
+                            <button class="cancelar" type="submit">Cancelar</button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(pedidos)}">
+                    <td colspan="7">Nenhum pedido cadastrado.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><a href="/">Voltar ao início</a></p>
+    </div>
+</body>
+</html>
