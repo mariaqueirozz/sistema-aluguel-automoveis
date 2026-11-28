@@ -220,6 +220,22 @@ http://localhost:8080
 
 A aplicação estará disponível localmente.
 
+## 🗃 Dados de Exemplo
+
+O sistema utiliza o MongoDB Atlas para armazenar os dados cadastrados.
+
+Para popular o banco de dados pela própria aplicação, siga esta sequência:
+
+1. Acesse a página inicial do sistema.
+2. Cadastre um cliente em `/clientes`.
+3. Cadastre um agente em `/agentes`, escolhendo o tipo Empresa ou Banco.
+4. Cadastre um automóvel em `/automoveis`.
+5. Acesse `/pedidos` e crie um pedido de aluguel.
+6. Acesse `/avaliacoes/pendentes` para realizar a avaliação financeira do pedido.
+7. Caso o pedido seja aprovado, acesse `/contratos/novo` para cadastrar um contrato de crédito, selecionando um agente do tipo Banco.
+
+Os dados cadastrados são armazenados nas coleções correspondentes do MongoDB Atlas.
+
 ---
 
 ## 📂 Estrutura de Pastas
