@@ -3,6 +3,8 @@ package br.com.aluguel.controller;
 
 import br.com.aluguel.model.PedidoAluguel;
 import br.com.aluguel.service.PedidoAluguelService;
+import br.com.aluguel.service.ClienteService;
+import br.com.aluguel.service.AutomovelService;
 
 import jakarta.validation.Valid;
 
@@ -17,9 +19,16 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class PedidoAluguelController {
 
     private final PedidoAluguelService pedidoService;
+    private final ClienteService clienteService;
+    private final AutomovelService automovelService;
 
-    public PedidoAluguelController(PedidoAluguelService pedidoService) {
+    public PedidoAluguelController(
+            PedidoAluguelService pedidoService,
+            ClienteService clienteService,
+            AutomovelService automovelService) {
         this.pedidoService = pedidoService;
+        this.clienteService = clienteService;
+        this.automovelService = automovelService;
     }
 
     @GetMapping
@@ -31,15 +40,18 @@ public class PedidoAluguelController {
     @GetMapping("/novo")
     public String novo(Model model) {
         model.addAttribute("pedido", new PedidoAluguel());
+        prepararFormulario(model);
         return "pedidos/formulario";
     }
 
     @PostMapping("/salvar")
     public String salvar(@Valid @ModelAttribute("pedido") PedidoAluguel pedido,
                          BindingResult resultado,
+                         Model model,
                          RedirectAttributes redirectAttributes) {
 
         if (resultado.hasErrors()) {
+            prepararFormulario(model);
             return "pedidos/formulario";
         }
 
@@ -48,14 +60,16 @@ public class PedidoAluguelController {
             redirectAttributes.addFlashAttribute("mensagem", "Pedido cadastrado com sucesso!");
             return "redirect:/pedidos";
         } catch (IllegalArgumentException e) {
-            redirectAttributes.addFlashAttribute("erro", e.getMessage());
-            return "redirect:/pedidos/novo";
+            model.addAttribute("erro", e.getMessage());
+            prepararFormulario(model);
+            return "pedidos/formulario";
         }
     }
 
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable String id, Model model) {
         model.addAttribute("pedido", pedidoService.buscarPorId(id));
+        prepararFormulario(model);
         return "pedidos/formulario";
     }
 
@@ -63,9 +77,11 @@ public class PedidoAluguelController {
     public String atualizar(@PathVariable String id,
                             @Valid @ModelAttribute("pedido") PedidoAluguel pedido,
                             BindingResult resultado,
+                            Model model,
                             RedirectAttributes redirectAttributes) {
 
         if (resultado.hasErrors()) {
+            prepararFormulario(model);
             return "pedidos/formulario";
         }
 
@@ -89,5 +105,10 @@ public class PedidoAluguelController {
         }
 
         return "redirect:/pedidos";
+    }
+
+    private void prepararFormulario(Model model) {
+        model.addAttribute("clientes", clienteService.listarTodos());
+        model.addAttribute("automoveis", automovelService.listarTodos());
     }
 }

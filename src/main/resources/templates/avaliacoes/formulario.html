@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Avaliação financeira</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Avaliação financeira</h1>
+
+        <form action="/avaliacoes/salvar"
+              th:object="${avaliacao}"
+              method="post">
+
+            <label>ID do pedido</label>
+            <input type="text" th:field="*{pedidoId}" readonly>
+
+            <label>Agente responsável</label>
+            <select th:field="*{agenteId}" required>
+                <option value="">Selecione um agente</option>
+                <option th:each="agente : ${agentes}"
+                        th:value="${agente.id}"
+                        th:text="${agente.nome + ' - ' + agente.tipo}">
+                </option>
+            </select>
+
+            <label>Parecer</label>
+            <select th:field="*{parecer}" required>
+                <option value="">Selecione</option>
+                <option value="Aprovado">Aprovado</option>
+                <option value="Reprovado">Reprovado</option>
+            </select>
+
+            <label>Justificativa</label>
+            <textarea th:field="*{justificativa}" required></textarea>
+
+            <button type="submit">Registrar avaliação</button>
+        </form>
+
+        <a href="/avaliacoes/pendentes">Voltar aos pedidos pendentes</a>
+    </div>
+</body>
+</html>

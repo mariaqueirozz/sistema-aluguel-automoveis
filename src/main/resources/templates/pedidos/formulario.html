@@ -30,7 +30,7 @@
             margin-bottom: 5px;
         }
 
-        input {
+        select, input {
             width: 100%;
             padding: 11px;
             box-sizing: border-box;
@@ -56,7 +56,6 @@
 
         .erro {
             color: red;
-            margin-top: 10px;
         }
     </style>
 </head>
@@ -72,11 +71,23 @@
               th:object="${pedido}"
               method="post">
 
-            <label>ID do cliente</label>
-            <input type="text" th:field="*{clienteId}" required>
+            <label>Cliente</label>
+            <select th:field="*{clienteId}" required>
+                <option value="">Selecione um cliente</option>
+                <option th:each="cliente : ${clientes}"
+                        th:value="${cliente.id}"
+                        th:text="${cliente.nome + ' - ' + cliente.cpf}">
+                </option>
+            </select>
 
-            <label>ID do automóvel</label>
-            <input type="text" th:field="*{automovelId}" required>
+            <label>Automóvel</label>
+            <select th:field="*{automovelId}" required>
+                <option value="">Selecione um automóvel</option>
+                <option th:each="automovel : ${automoveis}"
+                        th:value="${automovel.id}"
+                        th:text="${automovel.marca + ' ' + automovel.modelo + ' - ' + automovel.placa}">
+                </option>
+            </select>
 
             <label>Data de início</label>
             <input type="date" th:field="*{dataInicio}" required>

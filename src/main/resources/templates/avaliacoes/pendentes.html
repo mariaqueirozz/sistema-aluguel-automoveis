@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos pendentes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f3f5;
+        }
+
+        a {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .mensagem {
+            color: green;
+        }
+
+        .erro {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pedidos pendentes de avaliação</h1>
+
+        <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Automóvel</th>
+                    <th>Data de início</th>
+                    <th>Data de término</th>
+                    <th>Data de criação</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="pedido : ${pedidos}">
+                    <td th:text="${pedido.clienteId}"></td>
+                    <td th:text="${pedido.automovelId}"></td>
+                    <td th:text="${pedido.dataInicio}"></td>
+                    <td th:text="${pedido.dataFim}"></td>
+                    <td th:text="${pedido.dataCriacao}"></td>
+                    <td th:text="${pedido.status}"></td>
+                    <td>
+                        <a th:href="@{/avaliacoes/nova/{id}(id=${pedido.id})}">
+                            Avaliar pedido
+                        </a>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(pedidos)}">
+                    <td colspan="7">Não existem pedidos pendentes.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><a href="/">Voltar ao início</a></p>
+    </div>
+</body>
+</html>
