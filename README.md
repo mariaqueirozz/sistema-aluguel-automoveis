@@ -230,9 +230,39 @@ sistema-aluguel-automoveis/
 
 ## 🎥 Demonstração
 
-A aplicação possui páginas para cadastro, consulta, edição e exclusão de clientes, agentes e automóveis, além das páginas de pedidos, avaliações financeiras e contratos de crédito.
+A seguir estão algumas capturas de tela das funcionalidades desenvolvidas no sistema.
 
-As capturas de tela da aplicação podem ser adicionadas nesta seção para demonstrar o funcionamento das principais funcionalidades.
+### Página inicial
+
+![Página inicial](docs/evidencias/inicio.png)
+
+### Clientes
+
+![Lista de clientes](docs/evidencias/clientes.png)
+
+### Agentes
+
+![Lista de agentes](docs/evidencias/agentes.png)
+
+### Automóveis
+
+![Lista de automóveis](docs/evidencias/automoveis.png)
+
+### Pedidos de aluguel
+
+![Lista de pedidos](docs/evidencias/pedidos.png)
+
+### Pedidos pendentes
+
+![Pedidos pendentes](docs/evidencias/pedidos-pendentes.png)
+
+### Avaliações financeiras
+
+![Lista de avaliações](docs/evidencias/avaliacoes.png)
+
+### Contratos de crédito
+
+![Lista de contratos](docs/evidencias/contratos.png)
 
 ---
 
