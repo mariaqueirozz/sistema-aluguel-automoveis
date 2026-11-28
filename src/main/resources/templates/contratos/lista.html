@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contratos de crédito</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .botao {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        .mensagem {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contratos de crédito</h1>
+
+        <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
+
+        <a class="botao" href="/contratos/novo">Cadastrar contrato</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Banco responsável</th>
+                    <th>Valor financiado</th>
+                    <th>Prazo (meses)</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="contrato : ${contratos}">
+                    <td th:text="${contrato.pedidoId}"></td>
+                    <td th:text="${contrato.bancoId}"></td>
+                    <td th:text="${contrato.valorFinanciado}"></td>
+                    <td th:text="${contrato.prazo}"></td>
+                    <td th:text="${contrato.situacao}"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(contratos)}">
+                    <td colspan="5">Nenhum contrato cadastrado.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="/">Voltar para o início</a>
+    </div>
+</body>
+</html>
