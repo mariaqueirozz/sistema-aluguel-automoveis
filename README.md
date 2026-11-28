@@ -220,6 +220,8 @@ http://localhost:8080
 
 A aplicação estará disponível localmente.
 
+---
+
 ## 🗃 Dados de Exemplo
 
 O sistema utiliza o MongoDB Atlas para armazenar os dados cadastrados.
