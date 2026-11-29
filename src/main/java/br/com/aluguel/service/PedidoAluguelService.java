@@ -20,10 +20,8 @@ public class PedidoAluguelService {
 
     public PedidoAluguel cadastrar(PedidoAluguel pedido) {
         validarPeriodo(pedido);
-
         pedido.setDataCriacao(LocalDate.now());
         pedido.setStatus("Em análise");
-
         return pedidoRepository.save(pedido);
     }
 
@@ -44,6 +42,11 @@ public class PedidoAluguelService {
                 .orElseThrow(() -> new IllegalArgumentException("Pedido não encontrado."));
     }
 
+    public PedidoAluguel buscarPorIdDoCliente(String id, String clienteId) {
+        return pedidoRepository.findByIdAndClienteId(id, clienteId)
+                .orElseThrow(() -> new IllegalArgumentException("Pedido não encontrado."));
+    }
+
     public PedidoAluguel atualizar(String id, PedidoAluguel pedidoAtualizado) {
         PedidoAluguel pedido = buscarPorId(id);
 
@@ -52,7 +55,6 @@ public class PedidoAluguelService {
         }
 
         validarPeriodo(pedidoAtualizado);
-
         pedidoAtualizado.setId(id);
         pedidoAtualizado.setClienteId(pedido.getClienteId());
         pedidoAtualizado.setDataCriacao(pedido.getDataCriacao());

@@ -1,12 +1,12 @@
 # Sistema Web de Aluguel de Automóveis
 
-Sistema web desenvolvido para gerenciar o aluguel de automóveis, permitindo o cadastro de clientes, agentes e veículos, a criação de pedidos de aluguel e a avaliação financeira das solicitações.
+Sistema web desenvolvido para gerenciar o aluguel de automóveis, permitindo o cadastro de clientes, agentes e veículos, a criação de pedidos de aluguel, a avaliação financeira e o gerenciamento de contratos de crédito.
 
 ---
 
 ## 🚧 Status do Projeto
 
-**Desenvolvimento concluído para a entrega acadêmica, com funcionalidades e limitações documentadas.**
+**Projeto desenvolvido para a disciplina de Desenvolvimento e Integração de Aplicações Web, com as funcionalidades implementadas e limitações conhecidas documentadas.**
 
 ---
 
@@ -17,11 +17,12 @@ Sistema web desenvolvido para gerenciar o aluguel de automóveis, permitindo o c
 - [Tecnologias Utilizadas](#-tecnologias-utilizadas)
 - [Arquitetura](#-arquitetura)
 - [Instalação e Execução](#-instalação-e-execução)
+- [Dados de Exemplo](#-dados-de-exemplo)
 - [Estrutura de Pastas](#-estrutura-de-pastas)
 - [Demonstração](#-demonstração)
 - [Testes](#-testes)
 - [Documentações Utilizadas](#-documentações-utilizadas)
-- [Autores](#-autores)
+- [Autora](#-autora)
 - [Agradecimentos](#-agradecimentos)
 
 ---
@@ -32,13 +33,18 @@ O Sistema Web de Aluguel de Automóveis foi desenvolvido como trabalho acadêmic
 
 O objetivo é facilitar o gerenciamento de informações relacionadas ao aluguel de automóveis, reunindo em um único sistema os cadastros, pedidos e avaliações financeiras.
 
-A aplicação permite que os dados sejam cadastrados, consultados, atualizados e excluídos, além de acompanhar o andamento dos pedidos de aluguel.
-
-O projeto utiliza arquitetura MVC e banco de dados MongoDB para armazenar as informações.
+A aplicação utiliza arquitetura MVC, banco de dados MongoDB e autenticação de usuários, com permissões diferentes para clientes e agentes.
 
 ---
 
 ## ✨ Funcionalidades Principais
+
+### Usuários e autenticação
+- Cadastro de contas para clientes e agentes previamente cadastrados.
+- Login e logout.
+- Armazenamento de senhas utilizando BCrypt.
+- Controle de acesso conforme o perfil do usuário.
+- Proteção das páginas e operações com Spring Security.
 
 ### Clientes
 - Cadastro de clientes.
@@ -51,6 +57,7 @@ O projeto utiliza arquitetura MVC e banco de dados MongoDB para armazenar as inf
 - Cadastro de agentes.
 - Identificação do tipo de agente: empresa ou banco.
 - Consulta, edição e exclusão de agentes.
+- Cadastro de contas de acesso para agentes mediante chave de autorização.
 
 ### Automóveis
 - Cadastro de automóveis.
@@ -59,19 +66,19 @@ O projeto utiliza arquitetura MVC e banco de dados MongoDB para armazenar as inf
 - Consulta, edição e exclusão de automóveis.
 
 ### Pedidos de Aluguel
-- Criação de pedidos de aluguel.
-- Seleção de cliente e automóvel.
-- Definição do período de aluguel.
-- Consulta e edição de pedidos.
+- Criação de pedidos de aluguel por clientes.
+- Seleção de automóvel e definição do período de aluguel.
+- Consulta e edição dos próprios pedidos pelo cliente.
 - Cancelamento de pedidos.
+- Consulta dos pedidos pelos agentes.
 - Acompanhamento dos status das solicitações.
 
 ### Avaliação Financeira
 - Consulta de pedidos pendentes de avaliação.
-- Seleção do agente responsável.
+- Registro do agente responsável.
 - Aprovação ou reprovação de pedidos.
 - Registro da data da análise e da justificativa.
-- Atualização automática do status do pedido.
+- Atualização do status do pedido.
 
 ### Contratos de Crédito
 - Cadastro de contratos de crédito.
@@ -89,6 +96,8 @@ O projeto utiliza arquitetura MVC e banco de dados MongoDB para armazenar as inf
 - **Framework:** Spring Boot 4.2.0.
 - **Gerenciador de dependências:** Maven.
 - **Persistência:** Spring Data MongoDB.
+- **Segurança:** Spring Security.
+- **Criptografia de senhas:** BCrypt.
 - **Validação:** Jakarta Validation.
 
 ### Front-end
@@ -97,7 +106,7 @@ O projeto utiliza arquitetura MVC e banco de dados MongoDB para armazenar as inf
 - **Thymeleaf:** integração das páginas HTML com o Spring Boot.
 
 ### Banco de Dados
-- **MongoDB Atlas:** banco de dados não relacional utilizado para armazenar os dados da aplicação.
+- **MongoDB Atlas:** banco de dados não relacional utilizado para armazenar as informações da aplicação.
 
 ### Ferramentas
 - Visual Studio Code.
@@ -121,9 +130,11 @@ O sistema foi desenvolvido utilizando o padrão arquitetural MVC (Model-View-Con
 
 O fluxo principal ocorre quando o usuário acessa uma página, realiza uma operação e envia uma requisição. O Controller recebe essa requisição, o Service executa as regras necessárias e o Repository realiza as operações no banco de dados.
 
+A autenticação e o controle de acesso são realizados pelo Spring Security, diferenciando as permissões dos clientes e dos agentes.
+
 ### Diagramas UML
 
-Os diagramas foram desenvolvidos e organizados ao longo das três sprints, acompanhando a evolução do sistema.
+Os diagramas foram desenvolvidos e organizados ao longo das três sprints, acompanhando a modelagem e a implementação do sistema.
 
 **Sprint 1 – Modelagem inicial**
 
@@ -139,27 +150,18 @@ Os diagramas foram desenvolvidos e organizados ao longo das três sprints, acomp
 
 **Sprint 2 – Arquitetura e implementação**
 
-- Diagrama de Classes atualizado:
+- Diagrama de Classes:
   - [Visualizar PNG](docs/uml/sprint-2/diagrama-de-classes-sprint-2.png)
   - [Arquivo editável](docs/uml/sprint-2/diagrama-de-classes-sprint-2.drawio)
 - Diagrama de Componentes:
   - [Visualizar PNG](docs/uml/sprint-2/diagrama-componentes-sprint-2.png)
   - [Arquivo editável](docs/uml/sprint-2/diagrama-componentes-sprint-2.drawio)
 
-**Sprint 3 – Versão final**
+**Sprint 3 – Documentação da versão final**
 
-- Diagrama de Casos de Uso:
-  - [Visualizar PNG](docs/uml/sprint-3/diagrama-casos-de-uso-sprint-3.png)
-  - [Arquivo editável](docs/uml/sprint-3/diagrama-casos-de-uso-sprint-3.drawio)
-- Diagrama de Classes:
-  - [Visualizar PNG](docs/uml/sprint-3/diagrama-de-classes-sprint-3.png)
-  - [Arquivo editável](docs/uml/sprint-3/diagrama-de-classes-sprint-3.drawio)
-- Diagrama de Pacotes:
-  - [Visualizar PNG](docs/uml/sprint-3/diagrama-pacotes-sprint-3.png)
-  - [Arquivo editável](docs/uml/sprint-3/diagrama-pacotes-sprint-3.drawio)
-- Diagrama de Componentes:
-  - [Visualizar PNG](docs/uml/sprint-3/diagrama-componentes-sprint-3.png)
-  - [Arquivo editável](docs/uml/sprint-3/diagrama-componentes-sprint-3.drawio)
+Os arquivos de referência dos diagramas estão organizados na pasta:
+
+- `docs/uml/sprint-3/`
 
 Os arquivos editáveis e as imagens dos diagramas estão organizados na pasta `docs/uml`, separados por sprint.
 
@@ -188,17 +190,23 @@ Acesse a pasta do projeto:
 cd sistema-aluguel-automoveis
 ```
 
-### 2. Configurar a variável de ambiente
+### 2. Configurar as variáveis de ambiente
 
 O projeto utiliza a variável `MONGODB_URI` para realizar a conexão com o MongoDB Atlas.
 
-No PowerShell, configure a variável com a sua própria URI de conexão:
+No PowerShell, configure:
 
 ```powershell
 $env:MONGODB_URI="SUA_URI_DE_CONEXAO_DO_MONGODB"
 ```
 
-A URI deve conter as informações de conexão do seu banco de dados. Não compartilhe sua senha nem publique essa informação no GitHub.
+Também é necessário configurar a chave privada utilizada na autorização do cadastro de agentes:
+
+```powershell
+$env:CHAVE_CADASTRO_AGENTE="SUA_CHAVE_PRIVADA"
+```
+
+Utilize seus próprios dados de conexão e sua própria chave. Não compartilhe senhas, URI ou chaves privadas e não publique essas informações no GitHub.
 
 ### 3. Executar a aplicação
 
@@ -218,23 +226,25 @@ Abra o navegador e acesse:
 http://localhost:8080
 ```
 
-A aplicação estará disponível localmente.
+O sistema direcionará o usuário para a tela de login.
+
+As contas são vinculadas a clientes e agentes previamente cadastrados no banco de dados. O cadastro de clientes exige um CPF existente, enquanto o cadastro de agentes exige um CNPJ existente e a chave de autorização.
 
 ---
 
 ## 🗃 Dados de Exemplo
 
-O sistema utiliza o MongoDB Atlas para armazenar os dados cadastrados.
+O sistema utiliza o MongoDB Atlas para armazenar os dados cadastrados em coleções específicas.
 
-Para popular o banco de dados pela própria aplicação, siga esta sequência:
+Para utilizar as funcionalidades, é necessário possuir registros de clientes, agentes e automóveis.
 
-1. Acesse a página inicial do sistema.
-2. Cadastre um cliente em `/clientes`.
-3. Cadastre um agente em `/agentes`, escolhendo o tipo Empresa ou Banco.
-4. Cadastre um automóvel em `/automoveis`.
-5. Acesse `/pedidos` e crie um pedido de aluguel.
-6. Acesse `/avaliacoes/pendentes` para realizar a avaliação financeira do pedido.
-7. Caso o pedido seja aprovado, acesse `/contratos/novo` para cadastrar um contrato de crédito, selecionando um agente do tipo Banco.
+Após a configuração inicial das contas de acesso, o fluxo principal pode ser realizado da seguinte maneira:
+
+1. O cliente acessa sua conta.
+2. O cliente consulta os automóveis disponíveis e cria um pedido de aluguel.
+3. O agente acessa o sistema e consulta os pedidos.
+4. O agente realiza a avaliação financeira.
+5. Caso o pedido seja aprovado, pode ser cadastrado um contrato de crédito, selecionando um agente do tipo Banco.
 
 Os dados cadastrados são armazenados nas coleções correspondentes do MongoDB Atlas.
 
@@ -246,14 +256,17 @@ Os dados cadastrados são armazenados nas coleções correspondentes do MongoDB 
 sistema-aluguel-automoveis/
 │
 ├── docs/
+│   ├── evidencias/
 │   ├── historias-usuario/
 │   └── uml/
 │       ├── sprint-1/
-│       └── sprint-2/
+│       ├── sprint-2/
+│       └── sprint-3/
 │
 ├── src/
 │   ├── main/
 │   │   ├── java/br/com/aluguel/
+│   │   │   ├── config/
 │   │   │   ├── controller/
 │   │   │   ├── model/
 │   │   │   ├── repository/
@@ -322,21 +335,30 @@ Foram verificadas as seguintes operações:
 - Cadastro, consulta, edição e exclusão de agentes.
 - Cadastro, consulta, edição e exclusão de automóveis.
 - Criação, edição e cancelamento de pedidos.
+- Login e logout de clientes e agentes.
+- Controle de acesso conforme o perfil do usuário.
+- Restrição de acesso dos clientes às funcionalidades administrativas.
+- Consulta dos pedidos pelos agentes e dos próprios pedidos pelos clientes.
 - Avaliação financeira com aprovação e reprovação.
 - Atualização dos status dos pedidos.
 - Cadastro de contratos de crédito vinculados a bancos e pedidos aprovados.
 - Persistência dos dados no MongoDB Atlas.
 
+Também foi executado o comando:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+O processo foi concluído com BUILD SUCCESS.
+
 ### Limitações conhecidas
 
-Algumas funcionalidades não foram implementadas completamente nesta versão:
+Alguns pontos ainda podem ser aprimorados em versões futuras:
 
-- Não há sistema de login e autenticação de usuários.
-- A separação de permissões entre clientes e agentes ainda não está implementada.
-- A validação completa do vínculo entre o proprietário e o automóvel ainda pode ser aprimorada.
+- A validação completa do vínculo entre o proprietário e o automóvel pode ser aprimorada.
 - Os contratos de crédito possuem cadastro e consulta, mas não possuem todas as operações de edição e exclusão.
-
-Essas limitações foram identificadas durante o desenvolvimento e podem ser tratadas em versões futuras.
+- O sistema pode receber melhorias adicionais na validação dos dados e na experiência de uso.
 
 ---
 
@@ -346,6 +368,7 @@ Essas limitações foram identificadas durante o desenvolvimento e podem ser tra
 - [Documentação oficial do Spring Boot](https://docs.spring.io/spring-boot/index.html)
 - [Documentação do Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/)
 - [Documentação oficial do MongoDB](https://www.mongodb.com/docs/)
+- [Documentação do Spring Security](https://docs.spring.io/spring-security/reference/)
 - [Documentação do Thymeleaf](https://www.thymeleaf.org/documentation.html)
 - [Documentação do Git](https://git-scm.com/doc)
 

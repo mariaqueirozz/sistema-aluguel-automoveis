@@ -19,9 +19,7 @@
             padding: 40px 8%;
         }
 
-        h1 {
-            margin-bottom: 25px;
-        }
+        h1 { margin-bottom: 25px; }
 
         h2 {
             margin: 25px 0 15px;
@@ -65,11 +63,12 @@
             border-radius: 6px;
             text-decoration: none;
             cursor: pointer;
+            margin-top: 10px;
         }
 
         .voltar {
             display: inline-block;
-            margin-left: 12px;
+            margin: 10px 12px;
             color: #2563eb;
             text-decoration: none;
         }
@@ -101,7 +100,6 @@
         <input type="text" th:field="*{profissao}" required>
 
         <h2>Vínculos empregatícios</h2>
-
         <p>Preencha até 3 vínculos, se possuir.</p>
 
         <div class="vinculo">
@@ -134,8 +132,13 @@
                    min="0" step="0.01">
         </div>
 
-        <button type="submit" class="botao">Salvar cliente</button>
+        <button type="submit" class="botao"
+                th:text="${cliente.id == null ? 'Salvar cliente' : 'Atualizar cliente'}">
+            Salvar cliente
+        </button>
+
         <a href="/clientes" class="voltar">Cancelar</a>
+        <a href="/" class="voltar">Início</a>
 
     </form>
 

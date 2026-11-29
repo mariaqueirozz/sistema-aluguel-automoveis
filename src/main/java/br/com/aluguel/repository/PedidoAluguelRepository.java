@@ -2,6 +2,7 @@
 package br.com.aluguel.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
@@ -13,4 +14,5 @@ public interface PedidoAluguelRepository extends MongoRepository<PedidoAluguel, 
 
     List<PedidoAluguel> findByStatus(String status);
 
+    Optional<PedidoAluguel> findByIdAndClienteId(String id, String clienteId);
 }
