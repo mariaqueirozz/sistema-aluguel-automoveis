@@ -68,17 +68,9 @@
               th:object="${avaliacao}"
               method="post">
 
-            <label>ID do pedido</label>
-            <input type="text" th:field="*{pedidoId}" readonly>
-
             <label>Agente responsável</label>
-            <select th:field="*{agenteId}" required>
-                <option value="">Selecione um agente</option>
-                <option th:each="agente : ${agentes}"
-                        th:value="${agente.id}"
-                        th:text="${agente.nome + ' - ' + agente.tipo}">
-                </option>
-            </select>
+            <input type="text" th:value="${agenteNome}" readonly>
+            <input type="hidden" th:field="*{agenteId}">
 
             <label>Parecer</label>
             <select th:field="*{parecer}" required>

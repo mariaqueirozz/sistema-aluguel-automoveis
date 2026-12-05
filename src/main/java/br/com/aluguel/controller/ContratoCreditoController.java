@@ -48,15 +48,7 @@ public class ContratoCreditoController {
             RedirectAttributes redirectAttributes) {
 
         try {
-            System.out.println("INICIANDO CADASTRO DO CONTRATO");
-            System.out.println("Pedido: " + contrato.getPedidoId());
-            System.out.println("Banco: " + contrato.getBancoId());
-            System.out.println("Valor: " + contrato.getValorFinanciado());
-            System.out.println("Prazo: " + contrato.getPrazo());
-
             contratoService.cadastrar(contrato);
-
-            System.out.println("CONTRATO CADASTRADO COM SUCESSO");
 
             redirectAttributes.addFlashAttribute(
                     "mensagem",
@@ -66,9 +58,6 @@ public class ContratoCreditoController {
             return "redirect:/contratos";
 
         } catch (Exception e) {
-            System.out.println("ERRO AO CADASTRAR CONTRATO:");
-            e.printStackTrace();
-
             model.addAttribute(
                     "erro",
                     "Erro ao cadastrar contrato: " + e.getMessage()
