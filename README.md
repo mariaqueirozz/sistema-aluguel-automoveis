@@ -273,6 +273,7 @@ sistema-aluguel-automoveis/
 │   │   │   └── service/
 │   │   │
 │   │   └── resources/
+│   │       ├── static/
 │   │       ├── templates/
 │   │       └── application.properties
 │   │
