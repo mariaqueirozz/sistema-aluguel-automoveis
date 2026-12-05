@@ -39,7 +39,7 @@ public class AvaliacaoFinanceiraService {
 
         AvaliacaoFinanceira salva = avaliacaoRepository.save(avaliacao);
 
-        pedidoService.atualizarStatus(pedido.getId(), avaliacao.getParecer());
+        pedidoService.atualizarStatusComAgente(pedido.getId(), avaliacao.getParecer(), avaliacao.getAgenteId());
 
         return salva;
     }

@@ -86,6 +86,18 @@ public class PedidoAluguelService {
         pedidoRepository.save(pedido);
     }
 
+     public void atualizarStatusComAgente(String id, String status, String agenteId) {
+        PedidoAluguel pedido = buscarPorId(id);
+
+        if ("Cancelado".equals(pedido.getStatus())) {
+            throw new IllegalArgumentException("Não é possível alterar o status de um pedido cancelado.");
+        }
+
+        pedido.setStatus(status);
+        pedido.setAgenteId(agenteId); // agente responsável pela análise
+        pedidoRepository.save(pedido);
+    }
+
     private void validarPeriodo(PedidoAluguel pedido) {
         if (pedido.getDataInicio() == null || pedido.getDataFim() == null) {
             throw new IllegalArgumentException("As datas do aluguel são obrigatórias.");
