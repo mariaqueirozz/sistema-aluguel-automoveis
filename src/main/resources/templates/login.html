@@ -1,56 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sistema de Aluguel</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f1f4f9;
-            font-family: Arial, sans-serif;
-        }
-        .container {
-            width: 100%;
-            max-width: 400px;
-            padding: 35px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-        h1 { text-align: center; color: #1d3557; margin-bottom: 10px; }
-        p { text-align: center; color: #666; margin-bottom: 25px; }
-        label { display: block; margin: 15px 0 7px; color: #333; font-weight: bold; }
-        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; }
-        button {
-            width: 100%; margin-top: 25px; padding: 13px;
-            background: #1d3557; color: white; border: none;
-            border-radius: 6px; font-size: 16px; cursor: pointer;
-        }
-        button:hover { background: #294d7a; }
-        .mensagem {
-            padding: 10px; margin-top: 15px;
-            border-radius: 6px; text-align: center; font-size: 14px;
-        }
-        .erro { background: #ffe5e5; color: #b00020; }
-        .sucesso { background: #e3f5e8; color: #176b32; }
-        .links { text-align: center; margin-top: 20px; }
-        .links a { display: block; margin-top: 10px; color: #1d3557; }
-    </style>
+    <title>Entrar - Aluguel de Automóveis</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
-<body>
-    <div class="container">
+<body class="auth">
+    <div class="auth-card">
+        <div class="logo">🚗</div>
         <h1>Aluguel de Automóveis</h1>
-        <p>Entre com seus dados de acesso</p>
+        <p class="sub">Entre com seus dados de acesso</p>
 
-        <div th:if="${sucesso}" class="mensagem sucesso" th:text="${sucesso}"></div>
-        <div th:if="${erro}" class="mensagem erro" th:text="${erro}"></div>
+        <div th:if="${sucesso}" class="mensagem" th:text="${sucesso}"></div>
+        <div th:if="${erro}" class="erro" th:text="${erro}"></div>
+
+        <div th:if="${param.erro}" class="erro">
+            E-mail ou senha inválidos.
+        </div>
+
+        <div th:if="${param.logout}" class="mensagem">
+            Você saiu do sistema.
+        </div>
 
         <form th:action="@{/login}" method="post">
             <label for="username">E-mail</label>
@@ -62,15 +33,7 @@
             <button type="submit">Entrar</button>
         </form>
 
-        <div th:if="${param.erro}" class="mensagem erro">
-            E-mail ou senha inválidos.
-        </div>
-
-        <div th:if="${param.logout}" class="mensagem sucesso">
-            Você saiu do sistema.
-        </div>
-
-        <div class="links">
+        <div class="auth-links">
             <a th:href="@{/cadastro}">Criar conta de cliente</a>
             <a th:href="@{/cadastro/agente}">Criar conta de agente</a>
         </div>

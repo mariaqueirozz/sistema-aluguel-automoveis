@@ -1,74 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedido de aluguel</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px 15px;
-            color: #263445;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        h1 { color: #172b4d; }
-
-        label {
-            display: block;
-            margin-top: 18px;
-            margin-bottom: 6px;
-        }
-
-        select, input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        button, a {
-            display: inline-block;
-            margin-top: 22px;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-        }
-
-        a {
-            background: #172b4d;
-            color: white;
-        }
-
-        .erro { color: red; }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
-<div class="container">
 
-    <h1 th:text="${pedido.id == null ? 'Criar pedido de aluguel' : 'Editar pedido'}">
+<header class="topo">
+    <h1>🚗 Aluguel de Automóveis</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="sair">Sair</button>
+    </form>
+</header>
+
+<div class="pagina estreita">
+
+    <h1 th:text="${pedido.id == null ? '📝 Criar pedido de aluguel' : '✏️ Editar pedido'}">
         Pedido de aluguel
     </h1>
 
@@ -95,14 +44,14 @@
         <label>Data de término</label>
         <input type="date" th:field="*{dataFim}" required>
 
-        <button type="submit"
+        <button type="submit" class="btn btn-salvar"
                 th:text="${pedido.id == null ? 'Salvar pedido' : 'Atualizar pedido'}">
             Salvar pedido
         </button>
     </form>
 
-    <a href="/pedidos">Voltar para a lista</a>
-    <a href="/" >Início</a>
+    <a th:href="@{/pedidos}" class="btn btn-voltar">← Voltar para a lista</a>
+    <a th:href="@{/}" class="btn btn-voltar">Início</a>
 
 </div>
 </body>

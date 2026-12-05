@@ -1,76 +1,29 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedidos de aluguel</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
-            color: #263445;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        h1 { color: #172b4d; }
-
-        a, button {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 14px;
-            display: inline-block;
-        }
-
-        .novo { background: #2563eb; color: white; margin-bottom: 20px; }
-        .editar { background: #f59e0b; color: white; }
-        .cancelar { background: #dc2626; color: white; }
-        .inicio { background: #172b4d; color: white; margin-top: 20px; }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            overflow-wrap: anywhere;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
-        }
-
-        th { background: #f1f3f5; }
-        .mensagem { color: green; margin-bottom: 15px; }
-        .erro { color: red; margin-bottom: 15px; }
-
-        @media (max-width: 700px) {
-            body { padding: 10px; }
-            .container { padding: 15px; overflow-x: auto; }
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
-<div class="container">
 
-    <h1>Pedidos de aluguel</h1>
+<header class="topo">
+    <h1>🚗 Aluguel de Automóveis</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="sair">Sair</button>
+    </form>
+</header>
+
+<div class="pagina">
+
+    <h1>📋 Pedidos de aluguel</h1>
 
     <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
     <p class="erro" th:if="${erro}" th:text="${erro}"></p>
 
-    <a th:if="${!ehAgente}" class="novo" href="/pedidos/novo">
-        Criar pedido
+    <a th:if="${!ehAgente}" class="btn btn-novo" th:href="@{/pedidos/novo}">
+        + Criar pedido
     </a>
 
     <table>
@@ -78,9 +31,9 @@
         <tr>
             <th>Cliente</th>
             <th>Automóvel</th>
-            <th>Data de início</th>
-            <th>Data de término</th>
-            <th>Data de criação</th>
+            <th>Início</th>
+            <th>Término</th>
+            <th>Criado em</th>
             <th>Status</th>
             <th th:if="${!ehAgente}">Ações</th>
         </tr>
@@ -88,15 +41,19 @@
 
         <tbody>
         <tr th:each="pedido : ${pedidos}">
-            <td th:text="${pedido.clienteId}"></td>
-            <td th:text="${pedido.automovelId}"></td>
-            <td th:text="${pedido.dataInicio}"></td>
-            <td th:text="${pedido.dataFim}"></td>
-            <td th:text="${pedido.dataCriacao}"></td>
-            <td th:text="${pedido.status}"></td>
+            <td th:text="${nomes[pedido.clienteId] ?: pedido.clienteId}"></td>
+            <td th:text="${nomes[pedido.automovelId] ?: pedido.automovelId}"></td>
+            <td th:text="${#temporals.format(pedido.dataInicio, 'dd/MM/yyyy')}"></td>
+            <td th:text="${#temporals.format(pedido.dataFim, 'dd/MM/yyyy')}"></td>
+            <td th:text="${#temporals.format(pedido.dataCriacao, 'dd/MM/yyyy')}"></td>
+            <td>
+                <span class="badge"
+                      th:classappend="${pedido.status == 'Em análise' ? 'b-analise' : pedido.status == 'Aprovado' ? 'b-aprovado' : pedido.status == 'Reprovado' ? 'b-reprovado' : pedido.status == 'Cancelado' ? 'b-cancelado' : 'b-contrato'}"
+                      th:text="${pedido.status}"></span>
+            </td>
 
             <td th:if="${!ehAgente}">
-                <a class="editar"
+                <a class="btn btn-editar"
                    th:if="${pedido.status != 'Cancelado' and pedido.status != 'Contrato em execução'}"
                    th:href="@{/pedidos/editar/{id}(id=${pedido.id})}">
                     Editar
@@ -106,7 +63,7 @@
                       th:action="@{/pedidos/cancelar/{id}(id=${pedido.id})}"
                       method="post"
                       style="display:inline;">
-                    <button class="cancelar" type="submit">Cancelar</button>
+                    <button class="btn btn-cancelar" type="submit">Cancelar</button>
                 </form>
             </td>
         </tr>
@@ -117,7 +74,7 @@
         </tbody>
     </table>
 
-    <p><a href="/" class="inicio">Voltar ao início</a></p>
+    <a th:href="@{/}" class="btn btn-voltar">← Voltar ao início</a>
 
 </div>
 </body>
