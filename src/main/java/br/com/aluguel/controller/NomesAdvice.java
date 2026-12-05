@@ -9,25 +9,31 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import br.com.aluguel.service.AgenteService;
 import br.com.aluguel.service.AutomovelService;
 import br.com.aluguel.service.ClienteService;
+import br.com.aluguel.service.PedidoAluguelService;
 
-// Deixa disponível nas telas de pedidos e avaliações um mapa "id -> nome",
-// para mostrar o nome do cliente, do carro e do agente em vez do ID.
+// Deixa disponível nas telas um mapa "id -> nome",
+// para mostrar nomes em vez de IDs.
 @ControllerAdvice(assignableTypes = {
         PedidoAluguelController.class,
-        AvaliacaoFinanceiraController.class
+        AvaliacaoFinanceiraController.class,
+        ContratoCreditoController.class,
+        AutomovelController.class
 })
 public class NomesAdvice {
 
     private final ClienteService clienteService;
     private final AutomovelService automovelService;
     private final AgenteService agenteService;
+    private final PedidoAluguelService pedidoService;
 
     public NomesAdvice(ClienteService clienteService,
                        AutomovelService automovelService,
-                       AgenteService agenteService) {
+                       AgenteService agenteService,
+                       PedidoAluguelService pedidoService) {
         this.clienteService = clienteService;
         this.automovelService = automovelService;
         this.agenteService = agenteService;
+        this.pedidoService = pedidoService;
     }
 
     @ModelAttribute("nomes")
@@ -43,6 +49,12 @@ public class NomesAdvice {
 
         agenteService.listarTodos()
                 .forEach(a -> nomes.put(a.getId(), a.getNome()));
+
+        // Pedido: "Nome do cliente • Carro"
+        pedidoService.listarTodos().forEach(p -> nomes.put(p.getId(),
+                nomes.getOrDefault(p.getClienteId(), "Cliente")
+                        + " • "
+                        + nomes.getOrDefault(p.getAutomovelId(), "Automóvel")));
 
         return nomes;
     }

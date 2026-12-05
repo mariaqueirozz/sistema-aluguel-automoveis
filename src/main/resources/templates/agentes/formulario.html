@@ -1,97 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro de agente</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        h1 {
-            color: #222;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            margin-bottom: 5px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 11px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        button {
-            margin-top: 20px;
-            padding: 12px 20px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            color: #2563eb;
-        }
-
-        .erro {
-            color: red;
-            margin-top: 10px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agente</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
-    <div class="container">
-        <h1 th:text="${agente.id == null ? 'Cadastrar agente' : 'Editar agente'}">
-            Cadastro de agente
-        </h1>
 
-        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+<header class="topo">
+    <h1>🚗 Aluguel de Automóveis</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="sair">Sair</button>
+    </form>
+</header>
 
-        <form th:action="${agente.id == null ? '/agentes/salvar' : '/agentes/atualizar/' + agente.id}"
-              th:object="${agente}"
-              method="post">
+<div class="pagina estreita">
 
-            <label>Nome</label>
-            <input type="text" th:field="*{nome}" required>
+    <h1 th:text="${agente.id == null ? '🏢 Cadastrar agente' : '✏️ Editar agente'}">
+        Cadastro de agente
+    </h1>
 
-            <label>CNPJ</label>
-            <input type="text" th:field="*{cnpj}" required>
+    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
 
-            <label>Endereço</label>
-            <input type="text" th:field="*{endereco}" required>
+    <form th:action="${agente.id == null ? '/agentes/salvar' : '/agentes/atualizar/' + agente.id}"
+          th:object="${agente}"
+          method="post">
 
-            <label>Tipo de agente</label>
-            <select th:field="*{tipo}" required>
-                <option value="">Selecione</option>
-                <option value="Empresa">Empresa</option>
-                <option value="Banco">Banco</option>
-            </select>
+        <label>Nome</label>
+        <input type="text" th:field="*{nome}" required>
 
-            <button type="submit">Salvar agente</button>
-        </form>
+        <label>CNPJ</label>
+        <input type="text" th:field="*{cnpj}" required>
 
-        <a href="/agentes">Voltar para a lista</a>
-    </div>
+        <label>Endereço</label>
+        <input type="text" th:field="*{endereco}" required>
+
+        <label>Tipo de agente</label>
+        <select th:field="*{tipo}" required>
+            <option value="">Selecione</option>
+            <option value="Empresa">Empresa</option>
+            <option value="Banco">Banco</option>
+        </select>
+
+        <button type="submit" class="btn btn-salvar">Salvar agente</button>
+    </form>
+
+    <a th:href="@{/agentes}" class="btn btn-voltar">← Voltar para a lista</a>
+
+</div>
 </body>
 </html>

@@ -1,104 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Novo contrato de crédito</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        h1 {
-            color: #222;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            margin-bottom: 5px;
-        }
-
-        select, input {
-            width: 100%;
-            padding: 11px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        button {
-            margin-top: 20px;
-            padding: 12px 20px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            color: #2563eb;
-        }
-
-        .erro {
-            color: red;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo contrato</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
-    <div class="container">
-        <h1>Novo contrato de crédito</h1>
 
-        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+<header class="topo">
+    <h1>🚗 Aluguel de Automóveis</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="sair">Sair</button>
+    </form>
+</header>
 
-        <form th:action="@{/contratos/salvar}"
-              th:object="${contrato}"
-              method="post">
+<div class="pagina estreita">
 
-            <label for="pedidoId">Pedido aprovado</label>
-            <select id="pedidoId" th:field="*{pedidoId}" required>
-                <option value="">Selecione um pedido</option>
-                <option th:each="pedido : ${pedidos}"
-                        th:value="${pedido.id}"
-                        th:text="${pedido.id + ' - ' + pedido.status}">
-                </option>
-            </select>
+    <h1>💰 Novo contrato de crédito</h1>
 
-            <label for="bancoId">Banco responsável</label>
-            <select id="bancoId" th:field="*{bancoId}" required>
-                <option value="">Selecione um banco</option>
-                <option th:each="agente : ${agentes}"
-                        th:value="${agente.id}"
-                        th:text="${agente.nome + ' - ' + agente.cnpj}">
-                </option>
-            </select>
+    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
 
-            <label for="valorFinanciado">Valor financiado</label>
-            <input id="valorFinanciado" type="number" step="0.01"
-                   th:field="*{valorFinanciado}" required>
+    <form th:action="@{/contratos/salvar}"
+          th:object="${contrato}"
+          method="post">
 
-            <label for="prazo">Prazo em meses</label>
-            <input id="prazo" type="number" min="1"
-                   th:field="*{prazo}" required>
+        <label for="pedidoId">Pedido aprovado</label>
+        <select id="pedidoId" th:field="*{pedidoId}" required>
+            <option value="">Selecione um pedido</option>
+            <option th:each="pedido : ${pedidos}"
+                    th:value="${pedido.id}"
+                    th:text="${nomes[pedido.id] ?: pedido.id}">
+            </option>
+        </select>
 
-            <button type="submit">Cadastrar contrato</button>
-        </form>
+        <label for="bancoId">Banco responsável</label>
+        <select id="bancoId" th:field="*{bancoId}" required>
+            <option value="">Selecione um banco</option>
+            <option th:each="agente : ${agentes}"
+                    th:value="${agente.id}"
+                    th:text="${agente.nome + ' - ' + agente.cnpj}">
+            </option>
+        </select>
 
-        <a th:href="@{/contratos}">Voltar para a lista</a>
-    </div>
+        <label for="valorFinanciado">Valor financiado</label>
+        <input id="valorFinanciado" type="number" step="0.01"
+               th:field="*{valorFinanciado}" required>
+
+        <label for="prazo">Prazo em meses</label>
+        <input id="prazo" type="number" min="1"
+               th:field="*{prazo}" required>
+
+        <button type="submit" class="btn btn-salvar">Cadastrar contrato</button>
+    </form>
+
+    <a th:href="@{/contratos}" class="btn btn-voltar">← Voltar para a lista</a>
+
+</div>
 </body>
 </html>

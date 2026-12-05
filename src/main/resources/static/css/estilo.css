@@ -463,3 +463,29 @@ body.auth {
     .pagina { padding: 15px; overflow-x: auto; }
     .hero { padding: 26px; }
 }
+
+/* ---------- Extras: formulário de cliente ---------- */
+.pagina h2 {
+    color: var(--marinho);
+    margin-top: 26px;
+    font-size: 20px;
+}
+
+.pagina .dica {
+    color: var(--cinza);
+    margin-top: 4px;
+}
+
+.vinculo {
+    background: #f5f8ff;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 6px 18px 18px;
+    margin-top: 16px;
+}
+
+.vinculo h3 {
+    color: var(--marinho2);
+    margin-top: 12px;
+    font-size: 16px;
+}

@@ -1,128 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Agentes cadastrados</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        h1 {
-            color: #222;
-        }
-
-        a, button {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .novo {
-            background: #2563eb;
-            color: white;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
-        }
-
-        th {
-            background: #f1f3f5;
-        }
-
-        .editar {
-            background: #f59e0b;
-            color: white;
-        }
-
-        .excluir {
-            background: #dc2626;
-            color: white;
-        }
-
-        .mensagem {
-            color: green;
-            margin-bottom: 15px;
-        }
-
-        .erro {
-            color: red;
-            margin-bottom: 15px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
-    <div class="container">
-        <h1>Agentes cadastrados</h1>
 
-        <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
-        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+<header class="topo">
+    <h1>🚗 Aluguel de Automóveis</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="sair">Sair</button>
+    </form>
+</header>
 
-        <a class="novo" href="/agentes/novo">Cadastrar agente</a>
+<div class="pagina">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>CNPJ</th>
-                    <th>Endereço</th>
-                    <th>Tipo</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
+    <h1>🏢 Agentes cadastrados</h1>
 
-            <tbody>
-                <tr th:each="agente : ${agentes}">
-                    <td th:text="${agente.nome}"></td>
-                    <td th:text="${agente.cnpj}"></td>
-                    <td th:text="${agente.endereco}"></td>
-                    <td th:text="${agente.tipo}"></td>
-                    <td>
-                        <a class="editar"
-                           th:href="@{/agentes/editar/{id}(id=${agente.id})}">
-                            Editar
-                        </a>
+    <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
+    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
 
-                        <form th:action="@{/agentes/excluir/{id}(id=${agente.id})}"
-                              method="post"
-                              style="display:inline;">
-                            <button class="excluir" type="submit">Excluir</button>
-                        </form>
-                    </td>
-                </tr>
+    <a th:href="@{/agentes/novo}" class="btn btn-novo">+ Cadastrar agente</a>
 
-                <tr th:if="${#lists.isEmpty(agentes)}">
-                    <td colspan="5">Nenhum agente cadastrado.</td>
-                </tr>
-            </tbody>
-        </table>
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>CNPJ</th>
+            <th>Endereço</th>
+            <th>Tipo</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
 
-        <p><a href="/">Voltar ao início</a></p>
-    </div>
+        <tbody>
+        <tr th:each="agente : ${agentes}">
+            <td th:text="${agente.nome}"></td>
+            <td th:text="${agente.cnpj}"></td>
+            <td th:text="${agente.endereco}"></td>
+            <td><span class="badge b-contrato" th:text="${agente.tipo}"></span></td>
+            <td>
+                <a class="btn btn-editar"
+                   th:href="@{/agentes/editar/{id}(id=${agente.id})}">
+                    Editar
+                </a>
+
+                <form th:action="@{/agentes/excluir/{id}(id=${agente.id})}"
+                      method="post"
+                      style="display:inline;">
+                    <button class="btn btn-excluir" type="submit"
+                            onclick="return confirm('Tem certeza que deseja excluir este agente?')">
+                        Excluir
+                    </button>
+                </form>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(agentes)}">
+            <td colspan="5">Nenhum agente cadastrado.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}" class="btn btn-voltar">← Voltar ao início</a>
+
+</div>
 </body>
 </html>

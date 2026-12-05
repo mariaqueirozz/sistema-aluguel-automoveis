@@ -1,102 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro de automóvel</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        h1 {
-            color: #222;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            margin-bottom: 5px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 11px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        button {
-            margin-top: 20px;
-            padding: 12px 20px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            color: #2563eb;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automóvel</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
-    <div class="container">
-        <h1 th:text="${automovel.id == null ? 'Cadastrar automóvel' : 'Editar automóvel'}">
-            Cadastro de automóvel
-        </h1>
 
-        <p style="color:red" th:if="${erro}" th:text="${erro}"></p>
+<header class="topo">
+    <h1>🚗 Aluguel de Automóveis</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="sair">Sair</button>
+    </form>
+</header>
 
-        <form th:action="${automovel.id == null ? '/automoveis/salvar' : '/automoveis/atualizar/' + automovel.id}"
-              th:object="${automovel}"
-              method="post">
+<div class="pagina estreita">
 
-            <label>Marca</label>
-            <input type="text" th:field="*{marca}" required>
+    <h1 th:text="${automovel.id == null ? '🚘 Cadastrar automóvel' : '✏️ Editar automóvel'}">
+        Cadastro de automóvel
+    </h1>
 
-            <label>Modelo</label>
-            <input type="text" th:field="*{modelo}" required>
+    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
 
-            <label>Ano</label>
-            <input type="number" th:field="*{ano}" required>
+    <form th:action="${automovel.id == null ? '/automoveis/salvar' : '/automoveis/atualizar/' + automovel.id}"
+          th:object="${automovel}"
+          method="post">
 
-            <label>Placa</label>
-            <input type="text" th:field="*{placa}" required>
+        <label>Marca</label>
+        <input type="text" th:field="*{marca}" required>
 
-            <label>Identificador do veículo</label>
-            <input type="text" th:field="*{identificador}" required>
+        <label>Modelo</label>
+        <input type="text" th:field="*{modelo}" required>
 
-            <label>Tipo de proprietário</label>
-            <select th:field="*{tipoProprietario}" required>
-                <option value="">Selecione</option>
-                <option value="Cliente">Cliente</option>
-                <option value="Empresa">Empresa</option>
-                <option value="Banco">Banco</option>
-            </select>
+        <label>Ano</label>
+        <input type="number" th:field="*{ano}" required>
 
-            <label>ID do proprietário</label>
-            <input type="text" th:field="*{idProprietario}" required>
+        <label>Placa</label>
+        <input type="text" th:field="*{placa}" required>
 
-            <button type="submit">Salvar automóvel</button>
-        </form>
+        <label>Identificador do veículo</label>
+        <input type="text" th:field="*{identificador}" required>
 
-        <a href="/automoveis">Voltar para a lista</a>
-    </div>
+        <label>Tipo de proprietário</label>
+        <select th:field="*{tipoProprietario}" required>
+            <option value="">Selecione</option>
+            <option value="Cliente">Cliente</option>
+            <option value="Empresa">Empresa</option>
+            <option value="Banco">Banco</option>
+        </select>
+
+        <label>ID do proprietário</label>
+        <input type="text" th:field="*{idProprietario}" required>
+
+        <button type="submit" class="btn btn-salvar">Salvar automóvel</button>
+    </form>
+
+    <a th:href="@{/automoveis}" class="btn btn-voltar">← Voltar para a lista</a>
+
+</div>
 </body>
 </html>

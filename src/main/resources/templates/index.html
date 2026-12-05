@@ -1,105 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aluguel de Automóveis</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f4f6f9;
-            color: #263445;
-        }
-
-        header {
-            background: #172b4d;
-            color: white;
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        header h1 {
-            font-size: 25px;
-        }
-
-        .usuario {
-            font-size: 14px;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: 60px auto;
-            padding: 20px;
-            text-align: center;
-        }
-
-        main h2 {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        main p {
-            color: #65758b;
-            margin-bottom: 35px;
-        }
-
-        .menu {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-        }
-
-        .botao {
-            display: block;
-            padding: 22px;
-            background: white;
-            color: #172b4d;
-            text-decoration: none;
-            border-radius: 10px;
-            border: 1px solid #dce3ec;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .botao:hover {
-            background: #eaf1ff;
-            transform: translateY(-3px);
-        }
-
-        .sair {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .sair:hover {
-            background: #b52a37;
-        }
-
-        form {
-            display: inline;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
 
-<header>
-    <h1>Aluguel de Automóveis</h1>
+<header class="topo">
+    <h1>🚗 Aluguel de Automóveis</h1>
 
     <div>
         <span class="usuario" th:text="${emailUsuario}"></span>
@@ -110,49 +20,68 @@
     </div>
 </header>
 
-<main>
-    <h2>Bem-vindo ao sistema!</h2>
+<main class="inicio">
 
-    <p th:if="${ehAgente}">
-        Acesse as ferramentas de gerenciamento e avaliação.
-    </p>
+    <section class="hero">
+        <div>
+            <h2>Bem-vindo(a) ao sistema!</h2>
 
-    <p th:unless="${ehAgente}">
-        Consulte e gerencie seus pedidos de aluguel.
-    </p>
+            <p th:if="${ehAgente}">
+                Acesse as ferramentas de gerenciamento e avaliação.
+            </p>
+
+            <p th:unless="${ehAgente}">
+                Consulte e gerencie seus pedidos de aluguel.
+            </p>
+        </div>
+
+        <div class="carro">🚗</div>
+    </section>
+
+    <p class="titulo-secao">Menu principal</p>
 
     <div class="menu">
 
-        <a th:if="${ehAgente}" href="/clientes" class="botao">
+        <a th:if="${ehAgente}" th:href="@{/clientes}" class="card">
+            <span class="icone">👥</span>
             Gerenciar clientes
         </a>
 
-        <a th:if="${ehAgente}" href="/agentes" class="botao">
+        <a th:if="${ehAgente}" th:href="@{/agentes}" class="card">
+            <span class="icone">🏢</span>
             Gerenciar agentes
         </a>
 
-        <a th:if="${ehAgente}" href="/automoveis" class="botao">
+        <a th:if="${ehAgente}" th:href="@{/automoveis}" class="card">
+            <span class="icone">🚘</span>
             Gerenciar automóveis
         </a>
 
-        <a href="/pedidos" class="botao">
+        <a th:href="@{/pedidos}" class="card">
+            <span class="icone">📋</span>
             <span th:if="${ehAgente}">Consultar pedidos</span>
             <span th:unless="${ehAgente}">Meus pedidos</span>
         </a>
 
-        <a th:if="${!ehAgente}" href="/pedidos/novo" class="botao">
+        <a th:if="${!ehAgente}" th:href="@{/pedidos/novo}" class="card">
+            <span class="icone">📝</span>
             Criar pedido de aluguel
         </a>
 
-        <a th:if="${ehAgente}" href="/avaliacoes" class="botao">
+        <a th:if="${ehAgente}" th:href="@{/avaliacoes}" class="card">
+            <span class="icone">📝</span>
             Avaliações financeiras
         </a>
 
-        <a th:if="${ehAgente}" href="/contratos" class="botao">
+        <a th:if="${ehAgente}" th:href="@{/contratos}" class="card">
+            <span class="icone">💰</span>
             Contratos de crédito
         </a>
 
     </div>
+
+    <div class="estrada">🚗</div>
+
 </main>
 
 </body>
